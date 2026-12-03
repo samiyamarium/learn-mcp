@@ -9,10 +9,10 @@
 ## Checks
 | Check | Passed? | What I read |
 | --- | --- | --- |
-| Git and GitHub | TBD |  |
-| The terminal | TBD |  |
-| Reading TypeScript | TBD |  |
-| HTTP, JSON and APIs | TBD |  |
-| SQL basics | TBD |  |
-| Keeping secrets safe | TBD |  |
-| Working with OpenCode | TBD |  |
+| Git and GitHub | Yes | Fork/clone, diff review, commit, tag, and push workflow in GitHub Desktop; Claude never commits/pushes. |
+| The terminal | Yes | Ran version checks and basic shell commands; read command output/errors and understood env vars. |
+| Reading TypeScript | Yes | Read TypeScript types, Zod validation, async/await, and function return behavior. |
+| HTTP, JSON and APIs | Yes | Identified HTTP method/status/headers/body, JSON fields, and Bearer auth concepts. |
+| SQL basics | Yes | Read SELECT/JOIN/WHERE/GROUP BY and understood primary/foreign keys. |
+| Keeping secrets safe | Yes | Use `.dev.vars` locally, Wrangler secrets in production, `.gitignore`, and rotate leaked keys first. |
+| Working with OpenCode | Yes | Worked in OpenCode workspace, reviewed plans/tool calls, confirmed permissions/human-in-loop, and used skills without unwanted commits. |
