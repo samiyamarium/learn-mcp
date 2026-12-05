@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-03",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      // Same notes namespace as step 2, so both Workers see the same notes.
+      // Local dev and tests use Wrangler's local KV simulation; do not set
+      // "remote": true or tests will hit the real eventually-consistent namespace.
+      "id": "85daf648737947e1b9939df6f9483467"
+    }
+  ]
+}

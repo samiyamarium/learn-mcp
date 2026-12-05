@@ -1,0 +1,3 @@
+# No secrets required for Step 03.
+# The notes live in the NOTES Workers KV namespace configured in wrangler.jsonc.
+# Copy this file to .dev.vars only if you add secrets later.
