@@ -1,0 +1,18 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-02",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-29",
+	"observability": {
+		"enabled": true
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			// Real namespace, used by deploys. Local dev and tests use Wrangler's
+			// local KV simulation; do not set "remote": true or tests will hit the
+			// real eventually-consistent namespace.
+			"id": "85daf648737947e1b9939df6f9483467"
+		}
+	]
+}
