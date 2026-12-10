@@ -1,3 +1,4 @@
+https://learn-mcp-step-01.samiya-says-hello-world.workers.dev/mcp
 # Step 01 — Hello World: Notes
 
 Live MCP endpoint:
