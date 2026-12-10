@@ -1,3 +1,5 @@
+https://learn-mcp-step-02.samiya-says-hello-world.workers.dev/mcp
+
 # Step 02 - Designing Good Tools: Notes
 
 Live MCP endpoint:
