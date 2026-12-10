@@ -1,3 +1,5 @@
+https://learn-mcp-step-03.samiya-says-hello-world.workers.dev/mcp
+
 # Step 03 - Resources and Prompts: Notes
 
 Live MCP endpoint (after `npm run deploy`; replace the subdomain if yours differs):
