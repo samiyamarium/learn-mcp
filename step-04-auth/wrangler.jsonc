@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-04",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      // Same notes namespace as step 2, so both Workers see the same notes.
+      // Local dev and tests use Wrangler's local KV simulation; do not set
+      // "remote": true or tests will hit the real eventually-consistent namespace.
+      "id": "85daf648737947e1b9939df6f9483467"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-04-auth",
+      // Replace this with the database_id printed by:
+      //   wrangler d1 create learn-mcp-step-04-auth
+      // The placeholder only works for local development and tests.
+      "database_id": "abdcd763-390e-4b91-be23-c3b36ab13a04",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
