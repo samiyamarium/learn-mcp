@@ -398,4 +398,4 @@ Manual pass:
 - [x] Screenshots `claude.png` and `chatgpt.png` committed
 - [x] `npm test` and `npm run typecheck` pass
 - [x] No `.dev.vars`, connection string or password committed
-- [x] Tag `step-05-done` and push in GitHub Desktop
+- [x] Tagged `step-05-done` and push in GitHub Desktop
