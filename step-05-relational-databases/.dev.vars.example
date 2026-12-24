@@ -1,0 +1,16 @@
+# Better Auth signs sessions, cookies and OAuth tokens with this secret.
+# Use at least 32 random characters; `openssl rand -base64 32` is a good source.
+# Copy this file to .dev.vars for local development. In production, set it with:
+#   wrangler secret put BETTER_AUTH_SECRET
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
+
+# The Neon Postgres connection string for the business database.
+# `neon init` and `neon env pull` write these to .env.local. Copy both values
+# into .dev.vars so Wrangler and the scripts can see them. Keep sslmode=require.
+#
+# The Worker uses the pooled URL for application traffic. The migration and
+# seed scripts prefer the direct URL, because PgBouncer's transaction mode does
+# not keep session state. In production, set the pooled one with:
+#   wrangler secret put DATABASE_URL
+DATABASE_URL=postgresql://user:password@your-project-pooler.neon.tech/neondb?sslmode=require
+DATABASE_URL_UNPOOLED=postgresql://user:password@your-project.neon.tech/neondb?sslmode=require

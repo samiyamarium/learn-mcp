@@ -1,0 +1,9 @@
+.dev.vars
+.wrangler/
+node_modules/
+.neon
+
+# Neon writes connection strings here. Never commit them.
+.env
+.env.*
+!.env.example

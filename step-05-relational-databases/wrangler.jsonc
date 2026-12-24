@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-05",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-04-auth",
+      // Auth stays in D1. This step reuses the step 4 auth database so the
+      // accounts and companies you created there still work. Business data
+      // moves to Neon, reached with the DATABASE_URL secret.
+      // The id printed by `wrangler d1 create learn-mcp-step-04-auth`.
+      "database_id": "abdcd763-390e-4b91-be23-c3b36ab13a04",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
