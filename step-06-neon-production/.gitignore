@@ -1,0 +1,13 @@
+.dev.vars
+.wrangler/
+node_modules/
+.neon
+
+# Neon writes connection strings here. Never commit them.
+.env
+.env.*
+!.env.example
+
+# Scratch probes used while checking the database by hand. Not part of the step.
+.probe*.mjs
+.timing.mjs

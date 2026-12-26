@@ -1,0 +1,44 @@
+{
+  "name": "learn-mcp-step-06",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "check:queries": "node scripts/check-queries.mjs",
+    "test:matrix": "node --env-file-if-exists=.dev.vars ./node_modules/vitest/vitest.mjs run --config vitest.matrix.config.ts",
+    "verify": "npm run check:queries && npm run test:unit && npm run test:matrix",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types && tsc",
+    "db:create": "wrangler d1 create learn-mcp-step-04-auth",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "db:migrate": "node --env-file-if-exists=.dev.vars scripts/migrate.mjs",
+    "db:seed": "node --env-file-if-exists=.dev.vars scripts/seed-demo.mjs"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.30",
+    "@better-auth/mcp": "1.7.30",
+    "@better-auth/oauth-provider": "1.7.30",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@neon/config": "1.14.20",
+    "@neon/env": "2.1.23",
+    "@neondatabase/serverless": "1.2.2",
+    "agents": "0.34.1",
+    "better-auth": "1.7.30",
+    "pg": "^8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.2",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "26.6.11",
+    "@types/pg": "^8.23.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.170.0"
+  }
+}

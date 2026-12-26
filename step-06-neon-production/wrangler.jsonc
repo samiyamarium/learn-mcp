@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-06",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-04-auth",
+      // Auth stays in D1. This step reuses the step 4 auth database so the
+      // accounts and companies you created there still work. Business data
+      // lives in Neon and is reached only through the HYPERDRIVE binding below.
+      // The id printed by `wrangler d1 create learn-mcp-step-04-auth`.
+      "database_id": "abdcd763-390e-4b91-be23-c3b36ab13a04",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "hyperdrive": [
+    {
+      // How the Worker reaches Neon in production. The binding was created
+      // in front of the step-06 branch with the least-privilege connector
+      // role (stockroom_connector), NOT the owner role:
+      //
+      //   npx wrangler hyperdrive create learn-mcp-step-06-db \
+      //     --connection-string="postgresql://stockroom_connector:...@<step-06-host>/neondb?sslmode=require" \
+      //     --caching-disabled
+      //
+      // Caching is disabled on the Hyperdrive config itself (wrangler
+      // hyperdrive get d790a6ca82a947edbec0a7682584ab46). Row-level security
+      // reads app.tenant_id, a per-transaction setting that Hyperdrive's
+      // query cache cannot see; a cached read could hand one company another
+      // company's rows (book lesson 19.9). Every query also names org_id as
+      // a parameter, so the two locks cover each other.
+      "binding": "HYPERDRIVE",
+      "id": "d790a6ca82a947edbec0a7682584ab46"
+    }
+  ]
+}
