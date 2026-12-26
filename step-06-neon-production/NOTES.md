@@ -567,6 +567,10 @@ credentials live only in the Hyperdrive config.
 - `claude_*.png`, `chatgpt_*.png` — extra evidence screenshots: connector /
   plugin details, the permission prompt before a tool call, list and order
   references, new order details, and the year-end summary
+- `RELEASE_NOTES.md` — GitHub release notes for tag `step-06-done` (highlights,
+  tools, security fixes, verification, all 12 screenshots via raw GitHub URLs)
+- `RELEASE_NOTES.docx` — Word version of the release notes with all 12
+  screenshots embedded, for offline sharing or submission
 
 ## Before submitting
 
