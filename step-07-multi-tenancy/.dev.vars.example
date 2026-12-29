@@ -1,0 +1,24 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+
+# Better Auth signs sessions, cookies and OAuth tokens with this secret.
+# Use at least 32 random characters; `openssl rand -base64 32` is a good source.
+# Production: npx wrangler secret put BETTER_AUTH_SECRET
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
+
+# --- Local Hyperdrive -------------------------------------------------------
+# `wrangler dev` reads this variable to decide where the HYPERDRIVE binding
+# points while running locally. Use the DEV branch (step-06-dev) and the
+# connector role (stockroom_connector), never the owner role:
+#   neon connection-string step-06-dev --role-name stockroom_connector
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://stockroom_connector:password@ep-dev-host.neon.tech/neondb?sslmode=require
+
+# --- Scripts and the data matrix (Node, not the Worker) ----------------------
+# The owner role runs migrations and seeds. It has BYPASSRLS on Neon, so it is
+# never given to the Worker and never reaches a tool call:
+#   neon connection-string step-06-dev --role-name neondb_owner
+DATABASE_URL_OWNER=postgresql://neondb_owner:password@ep-dev-host.neon.tech/neondb?sslmode=require
+
+# The connector role is what the Worker uses. The data matrix connects with it
+# to prove that every table and tool keeps two companies apart:
+#   neon connection-string step-06-dev --role-name stockroom_connector
+DATABASE_URL_CONNECTOR=postgresql://stockroom_connector:password@ep-dev-host.neon.tech/neondb?sslmode=require
